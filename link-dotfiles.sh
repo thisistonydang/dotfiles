@@ -28,8 +28,6 @@ link "$ROOT/btop/themes/rose-pine-dawn.theme" "$HOME/.config/btop/themes/rose-pi
 
 link "$ROOT/ghostty/config.ghostty" "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config.ghostty"
 
-link "$ROOT/herdr/config.toml" "$HOME/.config/herdr/config.toml"
-
 link "$ROOT/hunk/config.toml" "$HOME/.config/hunk/config.toml"
 
 link "$ROOT/nvim" "$HOME/.config/nvim"
