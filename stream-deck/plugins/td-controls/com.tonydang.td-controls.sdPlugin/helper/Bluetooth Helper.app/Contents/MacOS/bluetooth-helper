@@ -1,0 +1,58 @@
+#!/bin/bash
+# Checks or toggles the connection of a paired Bluetooth device, found by name.
+# Runs inside an app bundle so macOS can grant it Bluetooth access.
+# Usage: bluetooth-helper status|toggle DEVICE_NAME [OUTPUT_FILE]
+set -euo pipefail
+
+mode="${1:-status}"
+device_name="${2:?Usage: bluetooth-helper status|toggle DEVICE_NAME [OUTPUT_FILE]}"
+output_file="${3:-}"
+
+# blueutil comes from Homebrew (Apple Silicon or Intel).
+blueutil=""
+for candidate in /opt/homebrew/bin/blueutil /usr/local/bin/blueutil; do
+  if [[ -x "$candidate" ]]; then
+    blueutil="$candidate"
+    break
+  fi
+done
+if [[ -z "$blueutil" ]]; then
+  echo "blueutil not found: brew install blueutil" >&2
+  exit 1
+fi
+
+# Look up the address by name, so it isn't stored anywhere.
+address="$("$blueutil" --paired | grep -F "name: \"$device_name\"" | head -n 1 | sed -E 's/^address: ([0-9a-f-]+),.*/\1/' || true)"
+if [[ -z "$address" ]]; then
+  echo "not paired: $device_name" >&2
+  exit 1
+fi
+
+state="$("$blueutil" --is-connected "$address")"
+
+case "$mode" in
+  status)
+    ;;
+  toggle)
+    if [[ "$state" == "1" ]]; then
+      "$blueutil" --disconnect "$address"
+      expected="0"
+    else
+      "$blueutil" --connect "$address"
+      expected="1"
+    fi
+
+    for _ in {1..16}; do
+      state="$("$blueutil" --is-connected "$address")"
+      [[ "$state" == "$expected" ]] && break
+      sleep 0.5
+    done
+    ;;
+  *)
+    exit 2
+    ;;
+esac
+
+if [[ -n "$output_file" ]]; then
+  printf '%s\n' "$state" > "$output_file"
+fi

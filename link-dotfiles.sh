@@ -37,3 +37,21 @@ link "$ROOT/pi/agent/extensions" "$HOME/.pi/agent/extensions"
 link "$ROOT/rex/init.lua" "${XDG_CONFIG_HOME:-$HOME/.config}/rex/init.lua"
 
 link "$ROOT/starship/starship.toml" "$HOME/.config/starship.toml"
+
+# Stream Deck: the app saves its files on quit, so it must be closed while a
+# link changes. Skip (with a warning) if it's open and the link isn't already
+# in place.
+STREAM_DECK="$HOME/Library/Application Support/com.elgato.StreamDeck"
+stream_deck_link() {
+  local src="$1" dst="$2"
+  if [[ "$(readlink "$dst" 2>/dev/null)" == "$src" ]]; then
+    echo "linked: $dst -> $src"
+  elif pgrep -x "Stream Deck" >/dev/null; then
+    echo "skipped: $dst (quit the Stream Deck app, then run this again)" >&2
+  else
+    link "$src" "$dst"
+  fi
+}
+
+stream_deck_link "$ROOT/stream-deck/profiles" "$STREAM_DECK/ProfilesV3"
+stream_deck_link "$ROOT/stream-deck/plugins/td-controls/com.tonydang.td-controls.sdPlugin" "$STREAM_DECK/Plugins/com.tonydang.td-controls.sdPlugin"

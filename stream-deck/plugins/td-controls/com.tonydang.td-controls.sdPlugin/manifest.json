@@ -1,0 +1,79 @@
+{
+  "Name": "Tony Dang's Controls",
+  "Version": "2.0.0.0",
+  "Author": "Tony Dang",
+  "Description": "Tony Dang's personal Stream Deck controls for macOS.",
+  "UUID": "com.tonydang.td-controls",
+  "Icon": "imgs/icon",
+  "Category": "Tony Dang's Controls",
+  "CategoryIcon": "imgs/icon",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
+  ],
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "Name": "Toggle App",
+      "UUID": "com.tonydang.td-controls.toggle-app",
+      "Icon": "imgs/icon",
+      "Tooltip": "Show an app, or hide it if it's already in front.",
+      "PropertyInspectorPath": "ui/toggle-app.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/icon",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Hide All Apps",
+      "UUID": "com.tonydang.td-controls.hide-all-apps",
+      "Icon": "imgs/icon",
+      "Tooltip": "Hide every app window.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/icon",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Toggle Headphones",
+      "UUID": "com.tonydang.td-controls.toggle-headphones",
+      "Icon": "imgs/icon",
+      "Tooltip": "Connect or disconnect your Bluetooth headphones.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/disconnected",
+          "TitleAlignment": "bottom",
+          "TitleColor": "#e0def4"
+        },
+        {
+          "Image": "imgs/connected",
+          "TitleAlignment": "bottom",
+          "TitleColor": "#e0def4"
+        }
+      ],
+      "PropertyInspectorPath": "ui/toggle-headphones.html"
+    }
+  ]
+}
