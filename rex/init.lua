@@ -19,3 +19,7 @@ rex.bind("shift+cmd+up", "pane.resize", { direction = "up" })
 rex.bind("shift+cmd+right", "pane.resize", { direction = "right" })
 rex.bind("shift+cmd+=", "pane.balance")
 
+-- Let Cmd+Enter reach the focused program, so Plannotator's Send shortcut works
+-- in a terminal-browser split. Its split moves to Shift+Command+Enter.
+rex.unbind("cmd+enter")
+rex.bind("shift+cmd+enter", "pane.split", { direction = "auto" })
