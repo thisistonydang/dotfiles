@@ -36,6 +36,10 @@ run = 'layout floating'
 if.app-id = 'org.videolan.vlc'
 run = 'layout floating'
 
+[[on-window-detected]]
+if.app-id = 'com.apple.ScreenSharing'
+run = 'layout floating'
+
 [mode.main.binding]
 # Change layouts
 alt-slash = 'layout tiles horizontal vertical'
