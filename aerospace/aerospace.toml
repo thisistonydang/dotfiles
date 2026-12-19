@@ -17,15 +17,11 @@ outer.bottom = 8
 9 = 'secondary'
 
 [[on-window-detected]]
-if.app-id = 'com.pais.handy'
-run = 'layout floating'
-
-[[on-window-detected]]
 if.app-id = 'com.apple.finder'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.Passwords'
+if.app-id = 'com.pais.handy'
 run = 'layout floating'
 
 [[on-window-detected]]
@@ -33,15 +29,19 @@ if.app-id = 'anomaly.hex'
 run = 'layout floating'
 
 [[on-window-detected]]
+if.app-id = 'com.apple.Passwords'
+run = 'layout floating'
+
+[[on-window-detected]]
 if.app-id = 'com.apple.QuickTimePlayerX'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'org.videolan.vlc'
+if.app-id = 'com.apple.ScreenSharing'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.ScreenSharing'
+if.app-id = 'org.videolan.vlc'
 run = 'layout floating'
 
 [mode.main.binding]
