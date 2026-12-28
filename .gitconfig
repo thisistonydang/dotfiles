@@ -25,3 +25,11 @@
 	email = tony@tonydang.com
 	name = Tony Dang
 	signingKey = ~/.ssh/id_ed25519
+[github]
+	username = thisistonydang
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
