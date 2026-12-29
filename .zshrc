@@ -69,6 +69,7 @@ alias lg="lazygit"
 alias /q="exit"
 alias \\q="exit"
 alias ascii="chafa --format symbols --symbols ascii --fg-only --colors full"
+alias a='cd ~/root/workspace && pi'
 
 # Sleep (macOS)
 alias sleep-off="sudo pmset -a disablesleep 1"
